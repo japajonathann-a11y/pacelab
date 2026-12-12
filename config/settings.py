@@ -3,7 +3,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'dev-only-corrida-treino-change-before-production'
 DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'pacelab-liard.vercel.app',
+    '.vercel.app',
+]
 ROOT_URLCONF = 'config.urls'
 INSTALLED_APPS = ['django.contrib.staticfiles']  # Necessário para servir CSS/JS no desenvolvimento; não cria banco de dados.
 MIDDLEWARE = [
