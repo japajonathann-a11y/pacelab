@@ -1,37 +1,34 @@
-# PaceLab — site de planilhas de corrida (Django)
+# PaceLab — Performance v2
 
-Projeto inicial em Django, sem banco de dados, sem models, sem migrations e sem painel administrativo.
+Plataforma Django educativa para corrida de rua, trail, mobilidade e fortalecimento.
 
 ## Requisitos
 - Python 3.10+
-- Django 5.2 ou superior (compatível com Django 5.x)
+- Django 5.2
 
-## Executar no Windows
-```powershell
-py -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-py manage.py runserver
-```
-Abra http://127.0.0.1:8000/
-
-## Executar no macOS/Linux
+## Executar localmente
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python manage.py check
 python manage.py runserver
 ```
-Abra http://127.0.0.1:8000/
 
-## O que já existe
-- Página inicial PaceLab responsiva.
-- Biblioteca de planos: do zero aos 5 km, retorno pós-lesão, 10 km de rua e trail running.
-- Página individual para cada plano.
-- Página sobre o método e avisos de segurança.
-- Conteúdo guardado em listas Python (`config/views.py`), não em banco de dados.
+Acesse http://127.0.0.1:8000/
 
-## Observações
-O plano de retorno pós-lesão é educativo e não substitui avaliação e liberação de médico/fisioterapeuta. Não avance com dor crescente, inchaço, travamento, falseio ou alteração da passada.
+## Páginas
+- `/` início
+- `/planos/` biblioteca de planos (5K, 10K, 21K, 42K, trail e retorno)
+- `/mobilidade/` rotina ilustrada
+- `/fortalecimento/` exercícios com pesos livres, elásticos e máquinas
+- `/sobre/` metodologia
 
-O projeto usa `DATABASES = {}` e `INSTALLED_APPS = []` intencionalmente. Quando quiser adicionar cadastro, histórico ou planilhas personalizadas, podemos decidir juntos se vale introduzir banco de dados.
+## Banco de dados
+Este projeto permanece sem banco de dados. O `DATABASES = {}` é intencional. Não há login nem persistência de progresso.
+
+## Arquivos estáticos
+CSS e ilustrações ficam em `static/`. Em produção, `collectstatic` apenas coleta os arquivos; a hospedagem também precisa disponibilizar o diretório coletado. Consulte a documentação oficial do Django antes de configurar o deploy.
+
+## Segurança
+A configuração incluída é para desenvolvimento. Configure `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS` e a estratégia de arquivos estáticos antes de produção.
